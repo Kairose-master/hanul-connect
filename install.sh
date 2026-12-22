@@ -36,7 +36,26 @@ esac
 DMG="Hanul-${TAG#v}-$ARCH.dmg"
 BASE="https://github.com/$REPO/releases/download/$TAG"
 say "한울 ${TAG#v} ($ARCH)를 내려받습니다."
-curl -fL --progress-bar -o "$WORK/$DMG" "$BASE/$DMG" || fail "$DMG 파일을 받지 못했습니다."
+
+# Some release assets are split into $DMG.part1, $DMG.part2, ... pieces because
+# one uploaded file is capped in size. When the whole image is not there, fetch
+# the pieces in order and join them; SHA256SUMS below checks the joined file.
+fetch_dmg() {
+  if curl -fsSL -o "$WORK/$DMG" "$BASE/$DMG" 2>/dev/null; then
+    return 0
+  fi
+  : > "$WORK/$DMG"
+  part=1
+  while :; do
+    piece="$BASE/$DMG.part$part"
+    curl -fsSL --progress-bar -o "$WORK/piece" "$piece" 2>/dev/null || break
+    cat "$WORK/piece" >> "$WORK/$DMG"
+    part=$((part + 1))
+  done
+  rm -f "$WORK/piece"
+  [ "$part" -gt 1 ]
+}
+fetch_dmg || fail "$DMG 파일을 받지 못했습니다."
 curl -fsSL -o "$WORK/SHA256SUMS" "$BASE/SHA256SUMS" || fail "확인용 파일(SHA256SUMS)을 받지 못했습니다."
 
 EXPECTED="$(awk -v f="$DMG" '$2 == f || $2 == "*" f { print $1 }' "$WORK/SHA256SUMS")"
