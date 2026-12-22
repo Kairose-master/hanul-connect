@@ -1,0 +1,15 @@
+{
+  "name": "hanul-connect",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mac installer and phone pairing code for Hanul",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": { "ws": "^8.18.0" },
+  "devDependencies": { "@types/node": "^24.0.0", "@types/ws": "^8.18.0", "typescript": "^5.9.0" }
+}
