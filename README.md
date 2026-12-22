@@ -10,7 +10,9 @@
 
 한울은 여러 AI 에이전트가 한 방에서 함께 일하는 앱입니다. 에이전트는 컴퓨터에서 돌고, 휴대폰으로 지켜보고 결정합니다. 이 저장소에는 **Mac 설치 스크립트**와 **휴대폰 연결에 쓰는 코드**만 있습니다.
 
-> **아직 설치 파일이 없습니다.** 첫 설치 파일은 [Releases](https://github.com/Kairose-master/hanul-connect/releases)에 올라옵니다. 그 전에 설치 명령을 실행하면 안내만 나오고 끝납니다.
+> **설치 파일이 공개되었습니다.** [Releases](https://github.com/Kairose-master/hanul-connect/releases/latest)에 Apple 실리콘(`arm64`)과 Intel(`x64`)용 `Hanul-<버전>-<칩>.dmg` 및 `SHA256SUMS`가 있습니다. 지금 최신은 **0.24.0**입니다.
+>
+> 이 설치 파일은 Apple의 공증(노터라이즈)을 받지 않았습니다. 받은 파일이 이 저장소의 `SHA256SUMS`와 같다는 것까지만 확인되며, 공증을 확인하지 못하면 설치할지 다시 묻습니다.
 
 ## Mac에 설치하기
 
