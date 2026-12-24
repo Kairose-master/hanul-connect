@@ -12,11 +12,11 @@
 
 한울은 여러 AI 에이전트가 한 방에서 함께 일하는 앱입니다. 에이전트는 컴퓨터에서 돌고, 휴대폰으로 지켜보고 결정합니다. 이 저장소에는 **Mac 설치 스크립트**와 **휴대폰 연결에 쓰는 코드**만 있습니다.
 
-> **설치 파일이 공개되었습니다.** [Releases](https://github.com/Kairose-master/hanul-connect/releases/latest)에 Apple 실리콘(`arm64`)과 Intel(`x64`)용 `Hanul-<버전>-<칩>.dmg` 및 `SHA256SUMS`가 있습니다. 지금 최신은 **0.24.0**입니다.
+> **설치 파일이 공개되었습니다.** [Releases](https://github.com/Kairose-master/hanul-connect/releases/latest)에 Apple 실리콘(`arm64`)과 Intel(`x64`)용 `Hanul-<버전>-<칩>.dmg` 및 `SHA256SUMS`가 있습니다.
 >
-> 올려 둔 파일 하나의 크기에 상한이 있어 디스크 이미지는 `Hanul-0.24.0-arm64.dmg.part1`, `.part2`, … 처럼 조각으로 나뉘어 있습니다. `install.sh`가 조각을 차례대로 받아 하나로 잇고, 이어 붙인 파일을 `SHA256SUMS`와 견줍니다.
+> 올려 둔 파일 하나의 크기에 상한이 있어 디스크 이미지는 `Hanul-<버전>-arm64.dmg.part1`, `.part2`, … 처럼 조각으로 나뉘어 있습니다. `install.sh`가 조각을 차례대로 받아 하나로 잇고, 이어 붙인 파일을 `SHA256SUMS`와 견줍니다.
 >
-> 이 설치 파일은 Apple의 공증(노터라이즈)을 받지 않았습니다. 받은 파일이 이 저장소의 `SHA256SUMS`와 같다는 것까지만 확인되며, 공증을 확인하지 못하면 설치할지 다시 묻습니다.
+> 0.24.2부터 앱이 Apple Developer ID로 서명되고 Apple 공증(노터라이즈)을 받았습니다. 디스크 이미지 파일 자체는 서명되어 있지 않습니다.
 
 ## Mac에 설치하기
 
@@ -32,7 +32,7 @@ bash install.sh
 
 1. Mac의 칩(Apple 실리콘 또는 Intel)에 맞는 최신 설치 파일을 이 저장소의 Releases에서 받습니다. 파일이 조각(`.part1`, `.part2`, …)으로 나뉘어 있으면 차례대로 받아 하나로 잇습니다.
 2. 받은 파일의 SHA-256 값을 `SHA256SUMS`와 견줍니다. 다르면 멈춥니다.
-3. Apple 공증을 확인하지 못하면 설치할지 다시 묻습니다.
+3. 앱의 Apple 공증을 확인합니다. 확인하지 못하면 설치할지 다시 묻습니다.
 4. `/Applications/Hanul.app`에 복사합니다. 관리자 비밀번호는 묻지 않습니다.
 
 지우려면 응용 프로그램 폴더에서 Hanul을 휴지통으로 옮기세요.
