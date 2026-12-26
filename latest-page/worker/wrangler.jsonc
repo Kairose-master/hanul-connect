@@ -1,0 +1,10 @@
+{
+  "name": "hanul",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "rules": [
+    { "type": "Text", "globs": ["**/*.html", "**/*.css", "**/*.js.txt"], "fallthrough": false },
+    { "type": "Data", "globs": ["**/*.webp", "**/*.woff", "**/*.png"], "fallthrough": false }
+  ]
+}
