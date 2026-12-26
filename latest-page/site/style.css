@@ -132,3 +132,7 @@ footer a{color:var(--silver)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .cols>*,.side>*,.notes pre,.install pre{min-width:0}
 .notes li,.notes p{overflow-wrap:anywhere}
+#status{margin:8px 0 0}
+.gh-link{margin-top:16px;font-size:.9375rem}
+.noscript{max-width:1000px;margin:0 auto 40px}
+.offscreen{position:fixed;opacity:0}

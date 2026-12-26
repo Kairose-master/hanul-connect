@@ -272,7 +272,7 @@
     else { fallbackCopy(text); done(); }
   });
   function fallbackCopy(text) {
-    var t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    var t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly", ""); t.className = "offscreen";
     document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(t);
   }
 
