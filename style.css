@@ -46,6 +46,13 @@ h1{font-family:Haerye,"Noto Serif KR",serif;font-weight:400;font-size:clamp(2.6r
 .btn svg{width:18px;height:18px}
 .btn.line{background:transparent;color:var(--silver);box-shadow:inset 0 0 0 1px #b8c6e38c}
 @media(hover:hover){.btn:hover{background:#fff}.btn.line:hover{background:#e2eaf81a;color:#fff}}
+.card.wide{grid-column:1/-1}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;margin-top:18px}
+.opt-dl{display:flex;flex-direction:column;min-width:0}
+.opt-dl h3{font-size:1.0625rem;font-weight:650;line-height:1.4}
+.opt-dl .file{margin:12px 0 16px}
+.warn{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);color:var(--soft);font-size:.875rem}
+.warn b{color:var(--silver);font-weight:600}
 .btn[aria-disabled=true]{opacity:.6;pointer-events:none}
 
 .tip{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;color:var(--soft);font-size:.9375rem}
@@ -95,7 +102,7 @@ section h2.sec small{font-weight:400;color:var(--soft);font-size:.875rem}
 .hist details>summary .more::after{content:" 보기"}
 .hist details[open]>summary .more::after{content:" 접기"}
 .hist ul{list-style:none}
-.hist li{display:grid;grid-template-columns:7.5rem 1fr auto;gap:6px 18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.hist li{display:grid;grid-template-columns:7.5rem minmax(11.5rem,1fr) auto;gap:6px 18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
 .hist li .v{font-weight:650;font-variant-numeric:tabular-nums}
 .hist li .d{color:var(--soft);font-size:.9375rem}
 .hist li .links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9375rem;justify-content:flex-end}
@@ -119,7 +126,8 @@ footer a{color:var(--silver)}
  .hero .emblem{display:none}
 }
 @media(max-width:600px){
- .dl{grid-template-columns:1fr}
+ .dl,.opts{grid-template-columns:1fr}
+ .opts{gap:26px}
  .top nav a.opt{display:none}
  .hist li{grid-template-columns:1fr auto}
  .hist li .d{grid-column:1;grid-row:2}
