@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>한울 최신 릴리즈 · Mac 다운로드</title>
-<meta name="description" content="한울 Mac 앱의 최신 릴리즈를 자동으로 보여 줍니다. Apple Silicon(arm64)과 Intel(x64) 설치 파일을 바로 받을 수 있습니다.">
+<title>한울 데스크톱 다운로드 · Mac / Windows</title>
+<meta name="description" content="한울 데스크톱 앱의 최신 릴리즈를 자동으로 보여 줍니다. Mac(Apple Silicon·Intel)과 Windows 10/11(x64)용 파일을 바로 받을 수 있습니다.">
 <meta name="theme-color" content="#0a0e27">
-<meta property="og:title" content="한울 최신 릴리즈 · Mac 다운로드">
-<meta property="og:description" content="새 버전이 올라오면 자동으로 최신 버전과 다운로드 링크를 보여 주는 한울 다운로드 페이지입니다.">
+<meta property="og:title" content="한울 데스크톱 다운로드 · Mac / Windows">
+<meta property="og:description" content="새 버전이 올라오면 자동으로 최신 버전과 Mac·Windows 다운로드 링크를 보여 주는 한울 다운로드 페이지입니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kairose-master.github.io/hanul-connect/">
 <meta property="og:image" content="https://kairose-master.github.io/hanul-connect/icon-180.png">
@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="style.css">
 <link rel="canonical" href="https://hanul.kairose-master.workers.dev/">
-<script>window.__HANUL_PERMALINKS__={arm64:"https://hanul.kairose-master.workers.dev/download/arm64",x64:"https://hanul.kairose-master.workers.dev/download/x64"};</script>
+<script>window.__HANUL_PERMALINKS__={arm64:"https://hanul.kairose-master.workers.dev/download/arm64",x64:"https://hanul.kairose-master.workers.dev/download/x64",win:"https://hanul.kairose-master.workers.dev/download/win","win-portable":"https://hanul.kairose-master.workers.dev/download/win-portable"};</script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -32,11 +32,11 @@
   <div class="hero">
     <div>
       <p class="eyebrow"><span>최신 릴리즈 · Latest release</span><span class="ver pending" id="ver">확인 중</span></p>
-      <h1>한울 Mac 다운로드</h1>
-      <p class="lead">새 버전이 올라오면 이 페이지가 자동으로 최신 버전과 설치 파일을 보여 줍니다. 주소는 바뀌지 않으니 저장해 두고 쓰세요.</p>
+      <h1>한울 데스크톱 다운로드</h1>
+      <p class="lead">새 버전이 올라오면 이 페이지가 자동으로 최신 버전과 Mac·Windows용 파일을 보여 줍니다. 주소는 바뀌지 않으니 저장해 두고 쓰세요.</p>
       <div class="meta">
         <span>배포 <b id="date">—</b></span>
-        <span class="signed" id="signed" hidden><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 13.5 3.6v4.1c0 3.3-2.3 5.8-5.5 6.8-3.2-1-5.5-3.5-5.5-6.8V3.6L8 1.5Z"/><path d="m5.6 8 1.7 1.7 3.2-3.4"/></svg><span id="signed-text">Apple Developer ID 서명 · Apple 공증 완료</span></span>
+        <span class="signed" id="signed" hidden><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 13.5 3.6v4.1c0 3.3-2.3 5.8-5.5 6.8-3.2-1-5.5-3.5-5.5-6.8V3.6L8 1.5Z"/><path d="m5.6 8 1.7 1.7 3.2-3.4"/></svg><span id="signed-text">Mac 앱: Apple Developer ID 서명 · Apple 공증 완료</span></span>
       </div>
       <p class="eyebrow status" id="status" role="status" aria-live="polite"></p>
     </div>
@@ -64,6 +64,27 @@
       <p class="file"><code id="file-x64">x64.dmg</code><span class="size" id="size-x64"></span></p>
       <a class="btn line" id="dl-x64" href="https://github.com/Kairose-master/hanul-connect/releases/latest"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16.5h12"/></svg>x64 다운로드</a>
     </article>
+    <article class="card wide" id="card-win">
+      <span class="tag" id="tag-win" hidden>이 PC로 보임</span>
+      <p class="kind">Windows</p>
+      <h2>Windows PC</h2>
+      <p class="chips">Windows 10 / 11 · x64</p>
+      <div class="opts">
+        <div class="opt-dl">
+          <h3>설치형 (권장)</h3>
+          <p class="chips">설치해서 쓰며 자동 업데이트를 지원합니다.</p>
+          <p class="file"><code id="file-win">Setup-x64.exe</code><span class="size" id="size-win"></span></p>
+          <a class="btn" id="dl-win" href="https://github.com/Kairose-master/hanul-connect/releases/latest"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16.5h12"/></svg>설치형 다운로드</a>
+        </div>
+        <div class="opt-dl">
+          <h3>포터블</h3>
+          <p class="chips">설치 없이 실행합니다. 새 버전은 직접 내려받아 사용하세요.</p>
+          <p class="file"><code id="file-win-portable">Portable-x64.exe</code><span class="size" id="size-win-portable"></span></p>
+          <a class="btn line" id="dl-win-portable" href="https://github.com/Kairose-master/hanul-connect/releases/latest"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16.5h12"/></svg>포터블 다운로드</a>
+        </div>
+      </div>
+      <p class="warn">Windows 실행 파일은 코드 서명되지 않아 Microsoft Defender SmartScreen 경고가 나타날 수 있습니다. 이 릴리즈에서 받은 파일인지 확인하고 <a href="#sums-h">SHA256SUMS</a>와 비교한 뒤 경고 창의 <b>추가 정보 &gt; 실행</b>을 선택할 수 있습니다.</p>
+    </article>
   </div>
 
   <details class="tip">
@@ -75,7 +96,7 @@
     </ol>
     <p>받은 dmg를 열고 Hanul을 응용 프로그램 폴더로 끌어다 놓으면 설치됩니다. 설치하기 전에 켜져 있는 한울은 종료하세요.</p>
   </details>
-  <p class="perm"><span>항상 최신 파일로 이어지는 주소</span><span>Apple Silicon <a href="https://hanul.kairose-master.workers.dev/download/arm64"><code>https://hanul.kairose-master.workers.dev/download/arm64</code></a></span><span>Intel <a href="https://hanul.kairose-master.workers.dev/download/x64"><code>https://hanul.kairose-master.workers.dev/download/x64</code></a></span></p>
+  <p class="perm"><span>항상 최신 파일로 이어지는 주소</span><span>Apple Silicon <a href="https://hanul.kairose-master.workers.dev/download/arm64"><code>https://hanul.kairose-master.workers.dev/download/arm64</code></a></span><span>Intel <a href="https://hanul.kairose-master.workers.dev/download/x64"><code>https://hanul.kairose-master.workers.dev/download/x64</code></a></span><span>Windows 설치형 <a href="https://hanul.kairose-master.workers.dev/download/win"><code>https://hanul.kairose-master.workers.dev/download/win</code></a></span><span>Windows 포터블 <a href="https://hanul.kairose-master.workers.dev/download/win-portable"><code>https://hanul.kairose-master.workers.dev/download/win-portable</code></a></span></p>
 
   <div class="cols">
     <section aria-labelledby="notes-h">
@@ -100,7 +121,7 @@
 
   <div class="install">
     <div>
-      <b>터미널로 설치하기</b>
+      <b>Mac에서 터미널로 설치하기</b>
       <p>설치 스크립트가 칩에 맞는 최신 파일을 받아 SHA-256과 공증을 확인한 뒤 설치합니다.</p>
     </div>
     <pre><code>curl -fsSLO https://raw.githubusercontent.com/Kairose-master/hanul-connect/main/install.sh

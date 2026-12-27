@@ -74,6 +74,11 @@ function dmg(rel, arch) {
   const a = (rel && rel.assets) || [];
   return a.find((x) => new RegExp("-" + arch + "\\.dmg$", "i").test(x.name)) || a.find((x) => new RegExp(arch + "\\.dmg$", "i").test(x.name)) || null;
 }
+// kind: "win"(설치형) 또는 "win-portable". $ 로 끝을 고정해 .exe.blockmap 은 고르지 않습니다.
+function exe(rel, kind) {
+  const re = kind === "win" ? /^Hanul-Setup-.+-x64\.exe$/i : /^Hanul-Portable-.+-x64\.exe$/i;
+  return ((rel && rel.assets) || []).find((x) => re.test(x.name)) || null;
+}
 
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function mb(n) { return (n / 1e6).toFixed(1) + " MB"; }
@@ -92,16 +97,16 @@ function renderPage(origin, releases) {
   let html = INDEX;
   const latest = latestOf(releases);
   const payload = releases ? { releases, fetchedAt: new Date().toISOString() } : null;
-  const inject = "<script>window.__HANUL_PERMALINKS__=" + JSON.stringify({ arm64: origin + "/download/arm64", x64: origin + "/download/x64" }) + ";" +
+  const inject = "<script>window.__HANUL_PERMALINKS__=" + JSON.stringify({ arm64: origin + "/download/arm64", x64: origin + "/download/x64", win: origin + "/download/win", "win-portable": origin + "/download/win-portable" }) + ";" +
     (payload ? "window.__HANUL_RELEASES__=" + JSON.stringify(payload).replace(/</g, "\\u003c") + ";" : "") + "<\/script>";
   html = html.replace("<!--RELEASE_DATA-->", inject);
-  html = html.replace("<!--PERMALINKS-->", '<p class="perm"><span>항상 최신 파일로 이어지는 주소</span><span>Apple Silicon <a href="/download/arm64"><code>' + esc(origin + "/download/arm64") + '</code></a></span><span>Intel <a href="/download/x64"><code>' + esc(origin + "/download/x64") + "</code></a></span></p>");
+  html = html.replace("<!--PERMALINKS-->", '<p class="perm"><span>항상 최신 파일로 이어지는 주소</span><span>Apple Silicon <a href="/download/arm64"><code>' + esc(origin + "/download/arm64") + '</code></a></span><span>Intel <a href="/download/x64"><code>' + esc(origin + "/download/x64") + '</code></a></span><span>Windows 설치형 <a href="/download/win"><code>' + esc(origin + "/download/win") + '</code></a></span><span>Windows 포터블 <a href="/download/win-portable"><code>' + esc(origin + "/download/win-portable") + "</code></a></span></p>");
   // 서버에서 미리 채워 두면 JavaScript 없이도, 그리고 curl 같은 도구에서도 최신 버전과 링크가 보입니다.
   if (latest) {
-    const arm = dmg(latest, "arm64"), x64 = dmg(latest, "x64");
+    const arm = dmg(latest, "arm64"), x64 = dmg(latest, "x64"), win = exe(latest, "win"), portable = exe(latest, "win-portable");
     html = html.replace('<span class="ver pending" id="ver">확인 중</span>', '<span class="ver" id="ver">' + esc(latest.tag_name) + "</span>");
     html = html.replace('<b id="date">—</b>', "<b id=\"date\">" + esc(kst(latest.published_at)) + "</b>");
-    html = html.replace("<title>한울 최신 릴리즈 · Mac 다운로드</title>", "<title>한울 " + esc(latest.tag_name) + " 최신 릴리즈 · Mac 다운로드</title>");
+    html = html.replace("<title>한울 데스크톱 다운로드 · Mac / Windows</title>", "<title>한울 " + esc(latest.tag_name) + " 데스크톱 다운로드 · Mac / Windows</title>");
     if (arm) {
       html = html.replace('<code id="file-arm64">arm64.dmg</code><span class="size" id="size-arm64"></span>', '<code id="file-arm64">' + esc(arm.name) + '</code><span class="size" id="size-arm64">' + mb(arm.size) + "</span>");
       html = html.replace('<a class="btn" id="dl-arm64" href="' + GH_LATEST + '"', '<a class="btn" id="dl-arm64" href="' + esc(arm.browser_download_url) + '"');
@@ -109,6 +114,14 @@ function renderPage(origin, releases) {
     if (x64) {
       html = html.replace('<code id="file-x64">x64.dmg</code><span class="size" id="size-x64"></span>', '<code id="file-x64">' + esc(x64.name) + '</code><span class="size" id="size-x64">' + mb(x64.size) + "</span>");
       html = html.replace('<a class="btn line" id="dl-x64" href="' + GH_LATEST + '"', '<a class="btn line" id="dl-x64" href="' + esc(x64.browser_download_url) + '"');
+    }
+    if (win) {
+      html = html.replace('<code id="file-win">Setup-x64.exe</code><span class="size" id="size-win"></span>', '<code id="file-win">' + esc(win.name) + '</code><span class="size" id="size-win">' + mb(win.size) + "</span>");
+      html = html.replace('<a class="btn" id="dl-win" href="' + GH_LATEST + '"', '<a class="btn" id="dl-win" href="' + esc(win.browser_download_url) + '"');
+    }
+    if (portable) {
+      html = html.replace('<code id="file-win-portable">Portable-x64.exe</code><span class="size" id="size-win-portable"></span>', '<code id="file-win-portable">' + esc(portable.name) + '</code><span class="size" id="size-win-portable">' + mb(portable.size) + "</span>");
+      html = html.replace('<a class="btn line" id="dl-win-portable" href="' + GH_LATEST + '"', '<a class="btn line" id="dl-win-portable" href="' + esc(portable.browser_download_url) + '"');
     }
   }
   return html;
@@ -147,14 +160,25 @@ export default {
       return new Response(null, { status: 302, headers: { Location: target, "Cache-Control": "no-cache, max-age=0", "X-Hanul-Latest": latest ? latest.tag_name : "unknown" } });
     }
 
+    const winDl = path.match(/^\/download\/(win|win-portable)$/i);
+    if (winDl) {
+      const { releases } = await getReleases(ctx);
+      const latest = latestOf(releases);
+      const asset = exe(latest, winDl[1].toLowerCase());
+      const target = asset ? asset.browser_download_url : (latest ? latest.html_url : GH_LATEST);
+      return new Response(null, { status: 302, headers: { Location: target, "Cache-Control": "no-cache, max-age=0", "X-Hanul-Latest": latest ? latest.tag_name : "unknown" } });
+    }
+
     if (path === "/api/latest" || path === "/latest.json") {
       const { releases, source, error } = await getReleases(ctx);
       const latest = latestOf(releases);
-      const arm = dmg(latest, "arm64"), x64 = dmg(latest, "x64");
+      const arm = dmg(latest, "arm64"), x64 = dmg(latest, "x64"), win = exe(latest, "win"), portable = exe(latest, "win-portable");
       const body = latest ? {
         tag: latest.tag_name, name: latest.name, published_at: latest.published_at, release_url: latest.html_url,
         arm64: arm && { name: arm.name, size: arm.size, url: arm.browser_download_url, sha256: arm.digest || null, permanent_url: url.origin + "/download/arm64" },
         x64: x64 && { name: x64.name, size: x64.size, url: x64.browser_download_url, sha256: x64.digest || null, permanent_url: url.origin + "/download/x64" },
+        win: win && { name: win.name, size: win.size, url: win.browser_download_url, sha256: win.digest || null, permanent_url: url.origin + "/download/win" },
+        win_portable: portable && { name: portable.name, size: portable.size, url: portable.browser_download_url, sha256: portable.digest || null, permanent_url: url.origin + "/download/win-portable" },
         source,
       } : { error: error || "no releases", fallback: GH_LATEST };
       return new Response(JSON.stringify(body, null, 2), { status: latest ? 200 : 502, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60", "Access-Control-Allow-Origin": "*" } });

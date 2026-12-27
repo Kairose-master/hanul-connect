@@ -110,6 +110,12 @@
     return pick(a, new RegExp("-" + arch + "\\.dmg$", "i")) || pick(a, new RegExp(arch + "\\.dmg$", "i"));
   }
 
+  // $ 로 끝을 고정해 .exe.blockmap 은 고르지 않습니다.
+  function exe(rel, kind) {
+    return pick(rel.assets || [], kind === "win" ? /^Hanul-Setup-.+-x64\.exe$/i : /^Hanul-Portable-.+-x64\.exe$/i);
+  }
+  var LABELS = { arm64: "arm64", x64: "x64", win: "Windows 설치형", "win-portable": "Windows 포터블" };
+
   function parseSums(text) {
     var map = {};
     String(text || "").split("\n").forEach(function (l) {
@@ -153,24 +159,26 @@
       btn.dataset.direct = asset.browser_download_url;
     } else {
       btn.href = rel.html_url || GH_LATEST;
-      file.textContent = "이 버전에는 " + arch + " 설치 파일이 없습니다";
+      file.textContent = "이 버전에는 " + LABELS[arch] + " 파일이 없습니다";
       size.textContent = "";
     }
   }
 
-  function renderSums(rel, arm, x64) {
+  function renderSums(rel, arm, x64, win, portable) {
     var box = $("sums");
     var sumsAsset = pick(rel.assets || [], /^SHA256SUMS(\.txt)?$/i);
     var rows = [];
     if (arm) rows.push({ label: "Apple Silicon · arm64", name: arm.name, digest: arm.digest });
     if (x64) rows.push({ label: "Intel · x64", name: x64.name, digest: x64.digest });
+    if (win) rows.push({ label: "Windows 설치형 · x64", name: win.name, digest: win.digest });
+    if (portable) rows.push({ label: "Windows 포터블 · x64", name: portable.name, digest: portable.digest });
     function draw(map) {
       var html = rows.map(function (r) {
         var hex = (r.digest && r.digest.replace(/^sha256:/, "")) || map[r.name] || "";
         if (!hex) return '<div class="sum"><div class="row"><span>' + esc(r.label) + '</span></div><code>확인값을 불러오지 못했습니다</code></div>';
         return '<div class="sum"><div class="row"><span>' + esc(r.label) + '</span><button type="button" class="copy" data-copy="' + esc(hex) + '">복사</button></div><code>' + esc(hex) + "</code></div>";
       }).join("");
-      if (sumsAsset) html += '<p class="how"><a href="' + esc(sumsAsset.browser_download_url) + '">SHA256SUMS 파일</a> · 터미널에서 <code>shasum -a 256 파일.dmg</code> 결과와 견주어 보세요.</p>';
+      if (sumsAsset) html += '<p class="how"><a href="' + esc(sumsAsset.browser_download_url) + '">SHA256SUMS 파일</a> · Mac은 터미널에서 <code>shasum -a 256 파일.dmg</code>' + (win || portable ? ", Windows는 PowerShell에서 <code>Get-FileHash 파일.exe -Algorithm SHA256</code>" : "") + " 결과와 견주어 보세요.</p>";
       box.innerHTML = html || '<p class="how">이 버전에는 체크섬 정보가 없습니다.</p>';
     }
     var needFile = sumsAsset && rows.some(function (r) { return !r.digest; });
@@ -185,10 +193,12 @@
     var prev = list.filter(function (r) { return r.tag_name !== latest.tag_name; }).slice(0, 6);
     if (!prev.length) { $("hist-wrap").hidden = true; return; }
     ul.innerHTML = prev.map(function (r) {
-      var arm = dmg(r, "arm64"), x64 = dmg(r, "x64");
+      var arm = dmg(r, "arm64"), x64 = dmg(r, "x64"), win = exe(r, "win"), portable = exe(r, "win-portable");
       var links = [];
       if (arm) links.push('<a href="' + esc(arm.browser_download_url) + '">arm64 dmg</a>');
       if (x64) links.push('<a href="' + esc(x64.browser_download_url) + '">x64 dmg</a>');
+      if (win) links.push('<a href="' + esc(win.browser_download_url) + '">Windows 설치형 exe</a>');
+      if (portable) links.push('<a href="' + esc(portable.browser_download_url) + '">Windows 포터블 exe</a>');
       links.push('<a href="' + esc(r.html_url) + '">릴리즈 노트</a>');
       return '<li><span class="v">' + esc(r.tag_name) + (r.prerelease ? '<span class="pre">사전 공개</span>' : "") + '</span><span class="d">' + esc(kstDate(r.published_at)) + " · " + esc(r.name || "") + '</span><span class="links">' + links.join("") + "</span></li>";
     }).join("");
@@ -197,6 +207,7 @@
   function detectArch() {
     // macOS 브라우저는 Intel Mac에서도 "Intel"이라 적지만, Apple Silicon도 Rosetta 때문에 Intel로 보일 수 있어 참고용으로만 씁니다.
     var ua = navigator.userAgent || "";
+    if (/Windows NT/.test(ua)) return "win";
     if (!/Macintosh|Mac OS X/.test(ua) || /iPhone|iPad/.test(ua)) return null;
     try {
       var c = document.createElement("canvas");
@@ -209,40 +220,44 @@
     return null;
   }
 
+  function markDevice() {
+    var guess = detectArch();
+    if (!guess) return;
+    $("card-" + guess).classList.add("rec");
+    $("tag-" + guess).hidden = false;
+  }
+
   function render(data) {
     var list = data.releases || [];
     var latest = null;
     for (var i = 0; i < list.length; i++) if (!list[i].prerelease) { latest = list[i]; break; }
     if (!latest) latest = list[0];
     if (!latest) throw new Error("no releases");
-    var arm = dmg(latest, "arm64"), x64 = dmg(latest, "x64");
+    var arm = dmg(latest, "arm64"), x64 = dmg(latest, "x64"), win = exe(latest, "win"), portable = exe(latest, "win-portable");
 
     $("ver").textContent = latest.tag_name;
     $("ver").classList.remove("pending");
     $("date").textContent = kst(latest.published_at);
-    document.title = "한울 " + latest.tag_name + " 최신 릴리즈 · Mac 다운로드";
+    document.title = "한울 " + latest.tag_name + " 데스크톱 다운로드 · Mac / Windows";
     var notarized = /공증|notar/i.test(latest.body || "");
     $("signed").hidden = false;
-    if (!notarized) $("signed-text").textContent = "서명·공증 여부는 릴리즈 노트를 확인하세요";
+    if (!notarized) $("signed-text").textContent = "Mac 앱: 서명·공증 여부는 릴리즈 노트를 확인하세요";
 
     setCard("arm64", latest, arm);
     setCard("x64", latest, x64);
+    setCard("win", latest, win);
+    setCard("win-portable", latest, portable);
 
-    var guess = detectArch();
-    if (guess) {
-      var card = $("card-" + guess);
-      card.classList.add("rec");
-      $("tag-" + guess).hidden = false;
-    }
+    markDevice();
 
     $("notes").innerHTML = latest.body ? markdown(latest.body) : "<p>이 버전에는 릴리즈 노트가 없습니다.</p>";
     $("notes-ver").textContent = latest.tag_name;
     $("gh-release").href = latest.html_url || GH_LATEST;
-    renderSums(latest, arm, x64);
+    renderSums(latest, arm, x64, win, portable);
     renderHistory(list, latest);
     $("status").textContent = "";
     document.documentElement.dataset.state = "ready";
-    window.__HANUL_READY__ = { tag: latest.tag_name, arm64: arm && arm.browser_download_url, x64: x64 && x64.browser_download_url };
+    window.__HANUL_READY__ = { tag: latest.tag_name, arm64: arm && arm.browser_download_url, x64: x64 && x64.browser_download_url, win: win && win.browser_download_url, "win-portable": portable && portable.browser_download_url };
   }
 
   function fail(err) {
@@ -253,7 +268,8 @@
     f.hidden = false;
     var why = err && err.status === 403 ? "GitHub 요청 한도에 잠시 걸렸습니다." : "릴리즈 정보를 불러오지 못했습니다.";
     f.querySelector("[data-why]").textContent = why;
-    ["arm64", "x64"].forEach(function (arch) {
+    markDevice();
+    ["arm64", "x64", "win", "win-portable"].forEach(function (arch) {
       var b = $("dl-" + arch);
       b.href = PERMALINKS && PERMALINKS[arch] ? PERMALINKS[arch] : GH_LATEST;
       b.removeAttribute("aria-disabled");

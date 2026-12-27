@@ -10,7 +10,9 @@
 | 같은 페이지 | https://hanul.kairose-master.workers.dev/latest |
 | Apple Silicon(arm64) 최신 dmg로 바로 이동 | https://hanul.kairose-master.workers.dev/download/arm64 |
 | Intel(x64) 최신 dmg로 바로 이동 | https://hanul.kairose-master.workers.dev/download/x64 |
-| 최신 릴리즈 JSON | https://hanul.kairose-master.workers.dev/api/latest |
+| Windows 10/11(x64) 설치형 최신 exe로 바로 이동 | https://hanul.kairose-master.workers.dev/download/win |
+| Windows 10/11(x64) 포터블 최신 exe로 바로 이동 | https://hanul.kairose-master.workers.dev/download/win-portable |
+| 최신 릴리즈 JSON (Mac·Windows) | https://hanul.kairose-master.workers.dev/api/latest |
 | GitHub Pages (브라우저에서 GitHub Releases API를 읽음) | https://kairose-master.github.io/hanul-connect/ |
 
 ## 동작
