@@ -4,19 +4,21 @@
 
 # 한울 연결
 
-**Mac에 한울을 설치하고 휴대폰과 잇습니다.**
+**Mac과 Windows에 한울을 설치하고 휴대폰과 잇습니다.**
 
 [한울 소개 사이트](https://hanul-cjh.pages.dev)
 
 </div>
 
-한울은 여러 AI 에이전트가 한 방에서 함께 일하는 앱입니다. 에이전트는 컴퓨터에서 돌고, 휴대폰으로 지켜보고 결정합니다. 이 저장소에는 **Mac 설치 스크립트**와 **휴대폰 연결에 쓰는 코드**만 있습니다.
+한울은 Mac과 Windows에서 여러 AI 에이전트가 한 방에서 함께 일하는 앱입니다. 에이전트는 컴퓨터에서 돌고, 휴대폰으로 지켜보고 결정합니다. 이 저장소에는 **Mac 설치 스크립트**와 **휴대폰 연결에 쓰는 코드**만 있습니다.
 
-> **설치 파일이 공개되었습니다.** [Releases](https://github.com/Kairose-master/hanul-connect/releases/latest)에 Apple 실리콘(`arm64`)과 Intel(`x64`)용 `Hanul-<버전>-<칩>.dmg` 및 `SHA256SUMS`가 있습니다.
+> **설치 파일이 공개되었습니다.** [Releases](https://github.com/Kairose-master/hanul-connect/releases/latest)에 Apple 실리콘(`arm64`)과 Intel(`x64`)용 `Hanul-<버전>-<칩>.dmg` 및 `SHA256SUMS`가 있습니다. Windows(`x64`)용 `Hanul-Setup-<버전>-x64.exe`와 `Hanul-Portable-<버전>-x64.exe`도 있습니다.
 >
 > 직접 받을 때는 Mac의 칩에 맞는 `.dmg` 파일 하나만 내려받으면 됩니다. `install.sh`는 칩에 맞는 파일을 골라 받고 `SHA256SUMS`와 견줍니다.
 >
 > 0.24.2부터 앱이 Apple Developer ID로 서명되고 Apple 공증(노터라이즈)을 받았습니다. 디스크 이미지 파일 자체는 서명되어 있지 않습니다.
+>
+> 위 서명은 Mac 앱에 해당하며, Windows 파일은 아직 코드 서명되지 않았습니다.
 
 ## Mac에 설치하기
 
@@ -36,6 +38,15 @@ bash install.sh
 4. `/Applications/Hanul.app`에 복사합니다. 관리자 비밀번호는 묻지 않습니다.
 
 지우려면 응용 프로그램 폴더에서 Hanul을 휴지통으로 옮기세요.
+
+## Windows에 설치하기
+
+Windows 10/11(`x64`)에서 쓸 수 있습니다. 아래 링크는 항상 최신 버전을 내려받습니다.
+
+- [Windows 설치형 내려받기](https://hanul.kairose-master.workers.dev/download/win): `Hanul-Setup-<버전>-x64.exe`를 실행해 설치합니다. 설치 후에는 자동으로 업데이트됩니다.
+- [Windows 포터블 내려받기](https://hanul.kairose-master.workers.dev/download/win-portable): 설치 없이 `Hanul-Portable-<버전>-x64.exe`를 바로 실행합니다.
+
+Windows 파일은 아직 코드 서명되지 않아 SmartScreen 경고가 나타날 수 있습니다. 이 저장소의 릴리즈에서 받은 파일이라면 경고 창에서 **추가 정보 → 실행**을 누르세요.
 
 ## 휴대폰과 잇기
 
